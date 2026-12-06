@@ -1,0 +1,5 @@
+const fields=['energyKcal','proteinG','carbsG','fatG'];
+function n(v){if(typeof v!=='number'||!Number.isFinite(v)||v<0)throw new RangeError('expected finite nonnegative amount');return v}
+function food(f){if(!f||typeof f.name!=='string'||!f.name.trim())throw new TypeError('food name required');for(const k of fields)n(f[k]);return f}
+export function portion(f,grams){food(f);n(grams);return Object.fromEntries(fields.map(k=>{const v=f[k]*grams/100;return [k,n(v)]}))}
+export function matchNutrient({source,sourceGrams,target,nutrient}){food(source);food(target);if(!fields.includes(nutrient))throw new RangeError('unsupported nutrient');const original=portion(source,sourceGrams);if(target[nutrient]===0)throw new RangeError('target has zero selected nutrient');const targetGrams=n(original[nutrient]/target[nutrient]*100);const replacement=portion(target,targetGrams);return {targetGrams,matchedNutrient:nutrient,original,replacement,delta:Object.fromEntries(fields.map(k=>[k,replacement[k]-original[k]]))}}
