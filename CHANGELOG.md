@@ -8,3 +8,5 @@ Extends single-nutrient equivalence and numerical edge-case tests. No new dietar
 
 ## 0.1.0-alpha.2
 Initial public preview.
+
+## 1.1.0-beta.1 - Additive API and regression coverage; stable release preserved.

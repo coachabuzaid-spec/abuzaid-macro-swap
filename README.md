@@ -26,3 +26,5 @@ Source code is licensed under Apache-2.0; see LICENSE and NOTICE. The Coach Abuz
 
 ## Alpha.3 changes
 Extends single-nutrient equivalence and numerical edge-case tests. No new dietary recommendations.
+
+## 1.1.0-beta.1: alternative ranking. Rank caller-supplied candidates after matching a selected nutrient; enforce maximum portion and report exclusions. Score is weighted relative nutrient difference, not a health or suitability rating. Food data and contraindications remain caller responsibility.
